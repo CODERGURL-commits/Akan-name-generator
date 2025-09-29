@@ -58,6 +58,83 @@ you are assigned an Akan name according to the day of the week you were born
             <li SATURDAY-male="Kwame" female="Ama"></li>
         </ul>
     </div>
+[style.css](https://github.com/user-attachments/files/22598028/style.css)
+body{
+    background-image:url(img/akan.webp)
+}
+
+.p{
+    color: rgb(237, 239, 240);
+}
+
+.form{
+    color: #001110ea;
+    padding: 20px;
+}
+
+#btn{
+    background-color: aqua;
+    border-radius: 15px ;
+}
+
+#name{
+    border-radius: 15px;
+    background-color:aqua;
+    border-width: 5px;
+}
+
+#dob{
+    background-color: aqua;
+    border-width: 5px;
+    border-radius: 15px;
+}
+
+[style.js](https://github.com/user-attachments/files/22598033/style.js)document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
+  const resultSection = document.createElement("p"); 
+  document.body.appendChild(resultSection);
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Get input values
+    const dob = document.getElementById("dob").value;
+    const gender = document.getElementById("gender").value;
+
+    if (!dob) {
+      resultSection.textContent = "Please enter your date of birth.";
+      return;
+    }
+
+    if (!gender) {
+      resultSection.textContent = "Please select a gender.";
+      return;
+    }
+
+    // Convert DOB into a Date object
+    const birthDate = new Date(dob);
+    const dayIndex = birthDate.getDay(); // 0=Sunday, 1=Monday ... 6=Saturday
+
+    // Days of the week
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    // Akan names
+    const maleNames = ["Kwasi", "Kwadwo", "Kwabena", "Kwaku", "Yaw", "Kofi", "Kwame"];
+    const femaleNames = ["Akosua", "Adwoa", "Abenaa", "Akua", "Yaa", "Afua", "Ama"];
+
+    // Pick Akan name
+    let akanName;
+    if (gender === "male") {
+      akanName = maleNames[dayIndex];
+    } else {
+      akanName = femaleNames[dayIndex];
+    }
+
+    // Show result
+    resultSection.textContent = `You were born on a ${days[dayIndex]} and your Akan name is ${akanName}.`;
+  });
+});
+
 
     <script src="style.js"></script>
 </body>
