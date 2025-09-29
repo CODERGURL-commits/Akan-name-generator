@@ -1,0 +1,29 @@
+body{
+    background-image:url(img/akan.webp)
+}
+
+.p{
+    color: rgb(237, 239, 240);
+}
+
+.form{
+    color: #001110ea;
+    padding: 20px;
+}
+
+#btn{
+    background-color: aqua;
+    border-radius: 15px ;
+}
+
+#name{
+    border-radius: 15px;
+    background-color:aqua;
+    border-width: 5px;
+}
+
+#dob{
+    background-color: aqua;
+    border-width: 5px;
+    border-radius: 15px;
+}
